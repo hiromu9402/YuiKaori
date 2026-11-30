@@ -25,14 +25,25 @@ const WEEKDAYS = '日月火水木金土';
 const ymd = date => date.match(/\d+/g).map(Number);
 const withWeekday = date => { const [y, m, d] = ymd(date); return `${y}年${m}月${d}日（${WEEKDAYS[new Date(y, m - 1, d).getDay()]}）`; };
 
-// 公演の中で、その曲を何曲目に歌ったか（本編 5、EC2、メドレーの中 など）
+// ショート版・備考（setlist.json の marks）を「short」「Acoustic ver.」のような言葉にする
+const markWords = (live, part, no, sub = 0) => {
+    const m = arr(live.marks).find(x => x.part === part && x.no === no && (x.sub || 0) === sub);
+    return m ? [m.short && 'short', m.note].filter(Boolean) : [];
+};
+
+// 公演の中で、その曲を何曲目に歌ったか（本編 5、EC2、メドレーの中、short など）
 function positions(live, name) {
     const out = [];
     [['setlist', ''], ['encore', 'EC'], ['Wencore', 'WEC']].forEach(([key, prefix]) => {
         arr(live[key]).forEach((item, i) => {
             const no = prefix + (i + 1);
-            if (item === name) out.push(key === 'setlist' ? `${no}曲目` : no);
-            else if (item && typeof item === 'object' && arr(item.medley).includes(name)) out.push(`${no}（メドレー）`);
+            const label = (base, words) => words.length ? `${base}（${words.join('・')}）` : base;
+            if (item === name) out.push(label(key === 'setlist' ? `${no}曲目` : no, markWords(live, key, i + 1)));
+            else if (item && typeof item === 'object') {
+                arr(item.medley).forEach((t, k) => {
+                    if (t === name) out.push(label(no, ['メドレー', ...markWords(live, key, i + 1, k + 1)]));
+                });
+            }
         });
     });
     return out;

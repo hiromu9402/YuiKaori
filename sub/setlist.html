@@ -23,6 +23,8 @@ const songsOf = live => ['setlist', 'encore', 'Wencore']
 const COLOR = { '小倉唯': 'var(--yui)', '石原夏織': 'var(--kaori)', 'ゆいかおり': 'var(--yuikaori)' };
 const WEEKDAYS = '日月火水木金土';
 const songLink = title => `search.html?name=${encodeURIComponent(title)}`;
+// ショート版・備考（setlist.json の marks。part は setlist / encore / Wencore、no は 1 から、sub はメドレーの中の順番）
+const markOf = (live, part, no, sub = 0) => arr(live.marks).find(m => m.part === part && m.no === no && (m.sub || 0) === sub);
 const liveLink = id => `setlist.html?id=${encodeURIComponent(id)}`;
 
 async function loadLiveInfo() {
@@ -53,14 +55,16 @@ async function loadLiveInfo() {
         }
         return n;
     };
-    const songRow = (title, no) => {
+    const songRow = (title, no, mark) => {
         const n = countUpTo(title);
         const tags = (n === 1 ? '<span class="tag first">初披露</span>' : `<span class="tag cnt">${n}回目</span>`) +
+            (mark?.short ? '<span class="tag short">short</span>' : '') +
+            (mark?.note ? `<span class="tag note">${esc(mark.note)}</span>` : '') +
             (catalog.has(title) ? '' : '<span class="tag cover">楽曲一覧外</span>');
         return `<li class="song">${no !== null ? `<span class="no">${no}</span>` : ''}` +
             `<a class="title" href="${songLink(title)}">${esc(title)}</a><span class="tags">${tags}</span></li>`;
     };
-    const section = (label, items, prefix) => {
+    const section = (label, items, prefix, part) => {
         items = arr(items).filter(Boolean);
         if (!items.length) return '';
         const count = items.reduce((s, t) => s + (typeof t === 'object' ? t.medley.length : 1), 0);
@@ -69,9 +73,9 @@ async function loadLiveInfo() {
             const no = prefix + (i + 1);
             if (typeof item === 'object') {
                 html += `<li><div class="medley-head"><span class="no">${no}</span><span class="ml">メドレー</span></div>` +
-                    `<ol class="songs medley">${item.medley.map(t => songRow(t, null)).join('')}</ol></li>`;
+                    `<ol class="songs medley">${item.medley.map((t, k) => songRow(t, null, markOf(live, part, i + 1, k + 1))).join('')}</ol></li>`;
             } else {
-                html += songRow(item, no);
+                html += songRow(item, no, markOf(live, part, i + 1));
             }
         });
         return html + '</ol>';
@@ -94,7 +98,7 @@ async function loadLiveInfo() {
             <span>${esc(live.venue)}</span><span>${esc(artists.join('・'))}</span><span>全${songsOf(live).length}曲</span></div>
           ${tour.length > 1 ? `<div class="actions"><a href="../tour.html?tour=${encodeURIComponent(live.tourtitle)}">ツアー比較で見る</a></div>` : ''}
         </div>
-        ${section('本編', live.setlist, '')}${section('アンコール', live.encore, 'EC')}${section('ダブルアンコール', live.Wencore, 'WEC')}
+        ${section('本編', live.setlist, '', 'setlist')}${section('アンコール', live.encore, 'EC', 'encore')}${section('ダブルアンコール', live.Wencore, 'WEC', 'Wencore')}
       </article>
       <div class="sl-nav">
         ${prev ? `<a href="${liveLink(prev.id)}"><small>← 前の公演（${esc(prev.date)}）</small>${esc(prev.LIVEtitle)}</a>` : '<span></span>'}

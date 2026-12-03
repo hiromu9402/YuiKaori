@@ -95,7 +95,20 @@ function saveSharedLives() {
 function backToMyLives() {
   leaveSharedView();
   checkedLives = loadSavedLives();
-  applyCheckedLives();
+  refreshLives();
+}
+
+// 記録が変わったときに画面を作り直す処理（未回収チェックではチェックボックス、自分の記録のページではまとめ）
+let refreshLives = applyCheckedLives;
+
+// URL の ?lives= があれば共有された選択を、なければ保存した記録を読む。
+// 3 ページのどこにもない公演 ID（消えた公演や打ち間違い）は除く。
+function initCheckedLives(checklist) {
+  const known = new Set(Object.values(checklist).flat().flatMap(group => group.lives.map(live => live.id)));
+  const shared = new URLSearchParams(location.search).get('lives');
+  sharedView = shared !== null;
+  const ids = sharedView ? shared.split(',').map(id => id.trim()) : [...loadSavedLives()];
+  checkedLives = new Set(ids.filter(id => known.has(id)));
 }
 
 // 今の記録（3 ページ分すべて）を URL にしてコピーする
@@ -245,11 +258,120 @@ async function initChecklistPage(artist) {
   renderChecklist(document.getElementById('checklist'), checklist[artist] || []);
   songData = songs.filter(song => song.artist === artist);
   setlistData = setlists;
-  const shared = new URLSearchParams(location.search).get('lives');
-  sharedView = shared !== null;
-  // 3 ページのどこにもない公演 ID（消えた公演や打ち間違い）は除く
-  const known = new Set(Object.values(checklist).flat().flatMap(group => group.lives.map(live => live.id)));
-  const ids = sharedView ? shared.split(',').map(id => id.trim()) : [...loadSavedLives()];
-  checkedLives = new Set(ids.filter(id => known.has(id)));
+  initCheckedLives(checklist);
   applyCheckedLives();
+}
+
+// ---- 自分の記録（record.html） ----
+// 未回収チェックで選んだ公演から、行った公演の数・回収率・よく聴いた曲・いつ回収したかを出す。
+// 曲は楽曲一覧（song.json）の曲だけを数える（カバーやほかの歌手の曲は数えない）。
+
+const RECORD_ARTISTS = [['小倉唯', '唯ソロ', 'var(--yui)'], ['石原夏織', '夏織ソロ', 'var(--kaori)'], ['ゆいかおり', 'ゆいかおり', 'var(--yuikaori)']];
+
+// 「2026年8月30日」→「2026/8/30」
+function shortDate(date) {
+  return date.replace('年', '/').replace('月', '/').replace('日', '');
+}
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([key, value]) => {
+    if (key === 'style') node.style.cssText = value; else node[key] = value;
+  });
+  node.append(...children.filter(c => c !== null && c !== undefined));
+  return node;
+}
+
+function songLink(title, prefix = '') {
+  return el('a', { href: `${prefix}sub/search.html?name=${encodeURIComponent(title)}` }, title);
+}
+
+function renderRecord() {
+  const box = document.getElementById('record');
+  box.innerHTML = '';
+  showSharedBanner();
+  document.querySelectorAll('.cl-copy').forEach(b => { b.hidden = checkedLives.size === 0; });
+  const lives = setlistData.filter(live => checkedLives.has(live.id)).sort((a, b) => a.id.localeCompare(b.id));
+  if (lives.length === 0) {
+    box.append(el('p', { className: 'rec-empty' }, 'まだ公演を選んでいません。未回収チェック（',
+      el('a', { href: 'my.html' }, '唯ソロ'), '・', el('a', { href: 'my_c.html' }, '夏織ソロ'), '・',
+      el('a', { href: 'my_f.html' }, 'ゆいかおり'), '）で行った公演を選ぶと、ここにまとめが出ます。'));
+    return;
+  }
+  const catalog = new Map(songData.map(song => [song.title, song.artist]));
+  const heard = new Map();   // 曲名 → 聴いた回数
+  const firstNew = new Map(); // 公演 ID → その公演で初めて聴いた曲
+  lives.forEach(live => {
+    const fresh = [];
+    ['setlist', 'encore', 'Wencore'].flatMap(section => extractSongs(live[section])).forEach(title => {
+      if (!catalog.has(title)) return;
+      if (!heard.has(title) && !fresh.includes(title)) fresh.push(title);
+      heard.set(title, (heard.get(title) || 0) + 1);
+    });
+    firstNew.set(live.id, fresh);
+  });
+  const total = [...heard.values()].reduce((a, b) => a + b, 0);
+  const first = lives[0], last = lives[lives.length - 1];
+
+  const kpi = (label, value, note) => el('div', { className: 'kpi' }, el('span', {}, label), el('b', {}, value), el('span', {}, note));
+  box.append(el('div', { className: 'kpis' },
+    kpi('行った公演', String(lives.length), `${shortDate(first.date)} から`),
+    kpi('聴いた曲（のべ）', String(total), '同じ曲も回数分数える'),
+    kpi('聴いた曲（種類）', String(heard.size), `楽曲一覧の ${catalog.size} 曲のうち`),
+    kpi('最後に行った公演', shortDate(last.date), last.LIVEtitle)));
+
+  const rate = el('div', { className: 'rec-card' }, el('h2', {}, '回収率'));
+  RECORD_ARTISTS.forEach(([artist, label, color]) => {
+    const songs = songData.filter(song => song.artist === artist);
+    const n = songs.filter(song => heard.has(song.title)).length;
+    const pct = songs.length ? Math.round(n / songs.length * 100) : 0;
+    rate.append(el('div', { className: 'rec-bar' }, el('span', { className: 'nm' }, label),
+      el('span', { className: 'tr' }, el('i', { style: `width:${pct}%;background:${color}` })),
+      el('span', { className: 'v' }, `${n} / ${songs.length}曲（${pct}%）`)));
+  });
+
+  const years = el('div', { className: 'rec-years' });
+  const byYear = new Map();
+  lives.forEach(live => { const y = live.id.slice(0, 4); byYear.set(y, (byYear.get(y) || 0) + 1); });
+  const max = Math.max(...byYear.values());
+  for (let y = +first.id.slice(0, 4); y <= +last.id.slice(0, 4); y++) {
+    const n = byYear.get(String(y)) || 0;
+    years.append(el('div', {}, el('i', { style: `height:${n / max * 90}px` }), el('span', {}, String(y)), el('span', {}, String(n))));
+  }
+
+  const ranking = [...heard.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja')).slice(0, 10);
+  const rank = el('ol', { className: 'rec-rank' });
+  ranking.forEach(([title, n]) => rank.append(el('li', {}, songLink(title), el('span', {}, `${n}回`))));
+
+  box.append(el('div', { className: 'rec-grid' },
+    el('div', {}, rate, el('div', { className: 'rec-card' }, el('h2', {}, '年ごとの公演数'), years)),
+    el('div', { className: 'rec-card' }, el('h2', {}, 'よく聴いた曲'), rank)));
+
+  // 行った公演と、その公演で初めて聴いた曲（いつ回収したか）。新しい順に並べる。
+  const list = el('ol', { className: 'rec-lives' });
+  [...lives].reverse().forEach(live => {
+    const fresh = firstNew.get(live.id);
+    const songs = el('div', { className: 'rec-new' });
+    if (fresh.length) {
+      songs.append(el('b', {}, `初めて聴いた曲 ${fresh.length}曲：`));
+      fresh.forEach((title, i) => { if (i) songs.append('、'); songs.append(songLink(title)); });
+    } else {
+      songs.append('初めて聴いた曲はなし');
+    }
+    list.append(el('li', {},
+      el('div', { className: 'rec-live' }, el('span', { className: 'date' }, shortDate(live.date)),
+        el('a', { href: `sub/setlist.html?id=${live.id}` }, live.LIVEtitle)),
+      el('div', { className: 'venue' }, live.venue || ''), songs));
+  });
+  box.append(el('div', { className: 'rec-card' }, el('h2', {}, `行った公演と、初めて聴いた曲（${lives.length}公演）`), list));
+}
+
+async function initRecordPage() {
+  const [songs, setlists, checklist] = await Promise.all(
+    [fetchJSON('song.json'), fetchJSON('setlist.json'), fetchJSON('checklist.json')]);
+  songData = songs;
+  setlistData = setlists;
+  refreshLives = renderRecord;
+  initCheckedLives(checklist);
+  renderRecord();
 }

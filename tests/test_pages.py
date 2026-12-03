@@ -29,9 +29,9 @@ import build_site  # noqa: E402
 
 # JavaScript のエラーを調べるページ（公開サイトの全ページと、URL の指定で表示が変わるもの）
 PAGES = ["index.html", "songs.html", "writers.html", "tour.html", "event.html", "calendar.html", "my.html", "my_c.html",
-         "my_f.html", "sub/setlist.html", "sub/search.html", "sub/writer.html"]
+         "my_f.html", "record.html", "sub/setlist.html", "sub/search.html", "sub/writer.html"]
 NAV = ["index.html", "songs.html", "writers.html", "tour.html", "event.html", "calendar.html", "my.html", "my_c.html",
-       "my_f.html"]
+       "my_f.html", "record.html"]
 
 
 def browser():
@@ -190,6 +190,16 @@ class PageTests(unittest.TestCase):
         self.assertTrue(r["songsLink"])
         self.assertEqual(len(r["searchLinks"]), r["searchExpected"])
         self.assertTrue(all(ok for _, ok in r["searchLinks"]))
+
+    def test_record(self):
+        r = self.probe("record")
+        self.assertEqual(r["kpis"][0], r["expectedKpis"][0])
+        self.assertEqual(r["kpis"][2], r["expectedKpis"][2])
+        self.assertEqual(r["lives"], int(r["expectedKpis"][0]))
+        # 初めて聴いた曲は、聴いた曲の種類と同じ数になる（どの曲もちょうど 1 回だけ「初めて」になる）
+        self.assertEqual(r["fresh"], int(r["expectedKpis"][2]))
+        self.assertEqual(r["bars"], 3)
+        self.assertTrue(r["shared"])
 
     def test_navigation_and_footer(self):
         r = self.probe("common")

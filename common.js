@@ -33,6 +33,84 @@ async function renderTourOptions(select) {
 let songData;
 let setlistData;
 
+// 選んだ公演（公演 ID）は 3 ページで 1 つの記録として、ブラウザの localStorage に保存する。
+// URL の ?lives=ID,ID,… で開いたときは「共有された選択」として表示し、自分の記録とは分けておく。
+const CHECKLIST_KEY = 'yk-checklist-lives';
+let checkedLives = new Set();
+let sharedView = false;
+
+function loadSavedLives() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '[]');
+    return new Set(Array.isArray(ids) ? ids.map(String) : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveLives() {
+  if (sharedView) return;
+  try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify([...checkedLives].sort())); } catch (e) {}
+}
+
+// 記録の内容をチェックボックスに反映し、選んだ公演のあるツアーを開く。ページにない ID は無視する。
+function applyCheckedLives() {
+  document.querySelectorAll('.checkbox').forEach(cb => { cb.checked = checkedLives.has(cb.id); });
+  document.querySelectorAll('.cl-group').forEach(group => {
+    if (group.querySelector('.checkbox:checked')) group.open = true;
+  });
+  checkMissingSongs();
+}
+
+// チェックボックスの状態を記録に移して保存し、結果を出し直す
+function onChecklistChange() {
+  document.querySelectorAll('.checkbox').forEach(cb => {
+    if (cb.checked) checkedLives.add(cb.id); else checkedLives.delete(cb.id);
+  });
+  saveLives();
+  checkMissingSongs();
+}
+
+function showSharedBanner() {
+  const banner = document.getElementById('clShared');
+  if (!banner) return;
+  banner.hidden = !sharedView;
+  banner.querySelector('.cl-shared-count').textContent = `${checkedLives.size}公演`;
+}
+
+function leaveSharedView() {
+  sharedView = false;
+  history.replaceState(null, '', location.pathname);
+  showSharedBanner();
+}
+
+// 共有された選択で、自分の記録を置き換える
+function saveSharedLives() {
+  if (loadSavedLives().size && !confirm('今の自分の記録を、この共有された選択で置き換えます。よろしいですか？')) return;
+  leaveSharedView();
+  saveLives();
+}
+
+// 共有された選択の表示をやめて、自分の記録を出す
+function backToMyLives() {
+  leaveSharedView();
+  checkedLives = loadSavedLives();
+  applyCheckedLives();
+}
+
+// 今の記録（3 ページ分すべて）を URL にしてコピーする
+async function copyChecklistUrl(button) {
+  const url = `${location.origin}${location.pathname}?lives=${[...checkedLives].sort().join(',')}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    const label = button.textContent;
+    button.textContent = 'コピーしました';
+    setTimeout(() => { button.textContent = label; }, 2000);
+  } catch (e) {
+    prompt('この URL をコピーしてください', url);
+  }
+}
+
 // setlist / encore / Wencore（配列または文字列）から、メドレーを展開した曲名の一覧を作る
 function extractSongs(arr) {
   if (!Array.isArray(arr)) arr = arr ? [arr] : [];
@@ -70,7 +148,7 @@ function renderChecklist(container, groups) {
       checkbox.type = 'checkbox';
       checkbox.id = live.id;
       checkbox.className = 'checkbox';
-      checkbox.addEventListener('change', checkMissingSongs);
+      checkbox.addEventListener('change', onChecklistChange);
       label.append(checkbox, live.label);
       lives.append(label, ' ');
     });
@@ -83,7 +161,7 @@ function renderChecklist(container, groups) {
         const boxes = [...lives.querySelectorAll('.checkbox')];
         const on = !boxes.every(cb => cb.checked);
         boxes.forEach(cb => { cb.checked = on; });
-        checkMissingSongs();
+        onChecklistChange();
       });
       lives.appendChild(all);
     }
@@ -111,8 +189,9 @@ function toggleChecklistGroups(open) {
 }
 
 function clearChecklist() {
+  if (!sharedView && !confirm('このページで選んだ公演をすべて外します。よろしいですか？')) return;
   document.querySelectorAll('.checkbox:checked').forEach(cb => { cb.checked = false; });
-  checkMissingSongs();
+  onChecklistChange();
 }
 
 // 選んだ公演の数と未回収の曲数を、結果欄の見出しとスマホ用の下のバーに出す
@@ -121,6 +200,8 @@ function showChecklistSummary(checked, missing) {
     : `${checked}公演を選択中 ・ 未回収 ${missing}曲`;
   document.querySelectorAll('.cl-summary').forEach(el => { el.textContent = text; });
   document.querySelectorAll('.cl-clear').forEach(el => { el.hidden = checked === 0; });
+  document.querySelectorAll('.cl-copy').forEach(el => { el.hidden = checkedLives.size === 0; });
+  showSharedBanner();
   updateChecklistBadges();
 }
 
@@ -164,4 +245,11 @@ async function initChecklistPage(artist) {
   renderChecklist(document.getElementById('checklist'), checklist[artist] || []);
   songData = songs.filter(song => song.artist === artist);
   setlistData = setlists;
+  const shared = new URLSearchParams(location.search).get('lives');
+  sharedView = shared !== null;
+  // 3 ページのどこにもない公演 ID（消えた公演や打ち間違い）は除く
+  const known = new Set(Object.values(checklist).flat().flatMap(group => group.lives.map(live => live.id)));
+  const ids = sharedView ? shared.split(',').map(id => id.trim()) : [...loadSavedLives()];
+  checkedLives = new Set(ids.filter(id => known.has(id)));
+  applyCheckedLives();
 }

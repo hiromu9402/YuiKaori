@@ -275,7 +275,17 @@ button:hover { border-color: var(--yui); }
 }
 .cl-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: space-between; }
 .cl-summary { font-weight: 500; }
-.cl-clear { font-size: 12px; background: none; border: none; color: var(--link); padding: 2px; margin: 0; }
+.cl-clear, .cl-copy { font-size: 12px; background: none; border: none; color: var(--link); padding: 2px; margin: 0; }
+.cl-head-buttons { display: flex; gap: 10px; }
+/* 共有された URL で開いたときの帯 */
+.cl-shared {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between;
+    margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--yui); border-radius: 8px; background: var(--hover);
+}
+.cl-shared[hidden] { display: none; }
+.cl-shared-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.cl-shared button { font-size: 13px; padding: 4px 10px; border: 1px solid var(--yui); border-radius: 6px; background: var(--panel); color: var(--link); margin: 0; }
+.cl-shared button:first-child { background: var(--yui); color: #fff; }
 .result p { margin: 8px 0 4px; color: var(--muted); font-size: 12px; }
 .result ul { margin: 0; padding-left: 1.2em; }
 .result li { padding: 1px 0; }

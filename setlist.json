@@ -58,6 +58,68 @@
         "Wencore": [
             "わくわくシャンプー&リンス",
             "トキメキWeekend!"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "encore",
+                "no": 2,
+                "short": true
+            }
         ]
     },
     {
@@ -101,6 +163,68 @@
             "永遠少年",
             "Wherever",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "encore",
+                "no": 2,
+                "short": true
+            }
         ]
     },
     {
@@ -144,6 +268,68 @@
             "永遠少年",
             "Wherever",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "encore",
+                "no": 2,
+                "short": true
+            }
         ]
     },
     {
@@ -222,6 +408,69 @@
             "永遠少年",
             "Future Strike",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "encore",
+                "no": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            }
         ]
     },
     {
@@ -265,6 +514,63 @@
             "永遠少年",
             "Magic♡Happy",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            }
         ]
     },
     {
@@ -308,6 +614,63 @@
             "永遠少年",
             "Magic♡Happy",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            }
         ]
     },
     {
@@ -351,6 +714,68 @@
             "永遠少年",
             "君色のキセキ",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "encore",
+                "no": 2,
+                "short": true
+            }
         ]
     },
     {
@@ -394,6 +819,63 @@
             "永遠少年",
             "すうぃ～と♡ぱーてぃー",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            }
         ]
     },
     {
@@ -437,6 +919,63 @@
             "永遠少年",
             "すうぃ～と♡ぱーてぃー",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            }
         ]
     },
     {
@@ -589,6 +1128,20 @@
                     "Baby, Baby, Baby♡"
                 ]
             }
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 3,
+                "sub": 2,
+                "short": true
+            }
         ]
     },
     {
@@ -642,6 +1195,67 @@
         "Wencore": [
             "winter tale",
             "治癒治癒ちゅっ♡"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 9,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 13,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            }
         ]
     },
     {
@@ -690,6 +1304,57 @@
                     "秘密♡Melody",
                     "Honey♥Come!!"
                 ]
+            }
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
             }
         ]
     },
@@ -740,6 +1405,57 @@
                     "Honey♥Come!!"
                 ]
             }
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
+            }
         ]
     },
     {
@@ -788,6 +1504,67 @@
                     "秘密♡Melody",
                     "Honey♥Come!!"
                 ]
+            }
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 9,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 13,
+                "note": "ReArrange ver."
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 16,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "encore",
+                "no": 3,
+                "sub": 3,
+                "short": true,
+                "note": "ReArrange ver."
             }
         ]
     },
@@ -844,6 +1621,23 @@
             "Plastic Smile",
             "Blooming Flower",
             "Gift"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 1,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 2,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 3,
+                "note": "Acoustic ver."
+            }
         ]
     },
     {
@@ -871,6 +1665,18 @@
             "キミしきる",
             "Blooming Flower with Piano",
             "As I Am"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 14,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 15,
+                "note": "Acoustic ver."
+            }
         ]
     },
     {
@@ -1505,6 +2311,13 @@
             "CREATION×CREATION",
             "マジックマーチ",
             "Starcast"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "symphonic ver."
+            }
         ]
     },
     {
@@ -1537,6 +2350,13 @@
             "ポペラ・ホリカ",
             "マジックマーチ",
             "Page Flip"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "symphonic ver."
+            }
         ]
     },
     {
@@ -1593,6 +2413,13 @@
             "Water Front",
             "マジックマーチ",
             "半透明の世界で"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "symphonic ver."
+            }
         ]
     },
     {
@@ -1625,6 +2452,13 @@
             "Orange Note",
             "マジックマーチ",
             "虹のソルフェージュ"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "symphonic ver."
+            }
         ]
     },
     {
@@ -1764,6 +2598,13 @@
             "Starcast",
             "empathy",
             "虹のソルフェージュ"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "note": "winter alone ver."
+            }
         ]
     },
     {
@@ -1919,6 +2760,38 @@
         "encore": [
             "Wherever",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 4,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 5,
+                "short": true
+            }
         ]
     },
     {
@@ -1955,6 +2828,38 @@
         "encore": [
             "Dramatic!",
             "ハイタッチ☆メモリー"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 4,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 6,
+                "sub": 5,
+                "short": true
+            }
         ]
     },
     {
@@ -2092,6 +2997,20 @@
             },
             "Raise",
             "Wish"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 3,
+                "sub": 2,
+                "short": true
+            }
         ]
     },
     {
@@ -2113,6 +3032,20 @@
             },
             "Baby Sweet Berry Love",
             "Wish"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 3,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 3,
+                "sub": 2,
+                "short": true
+            }
         ]
     },
     {
@@ -2172,6 +3105,13 @@
             "Abracada-Boo",
             "Remember Heart, Remember Love",
             "Cherish"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 5,
+                "short": true
+            }
         ]
     },
     {
@@ -2189,6 +3129,13 @@
             "夢想的クロニクル",
             "Remember Heart, Remember Love",
             "Cherish"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 5,
+                "short": true
+            }
         ]
     },
     {
@@ -2218,6 +3165,33 @@
             "Cherish",
             "You & I",
             "Sunny You"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 6,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 9,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "Acoustic ver."
+            }
         ]
     },
     {
@@ -2246,6 +3220,33 @@
             "Ray Rule",
             "Cherish",
             "半透明の世界で"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 6,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 9,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "Acoustic ver."
+            }
         ]
     },
     {
@@ -2274,6 +3275,33 @@
             "empathy",
             "Cherish",
             "You & I"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 6,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 9,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "Acoustic ver."
+            }
         ]
     },
     {
@@ -2302,6 +3330,33 @@
             "empathy",
             "Cherish",
             "Face to Face"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 6,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 8,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 9,
+                "note": "Acoustic ver."
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "Acoustic ver."
+            }
         ]
     },
     {
@@ -2683,6 +3738,13 @@
             "虹のソルフェージュ",
             "♮ Melody",
             "Face to Face"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 8,
+                "note": "winter alone ver."
+            }
         ]
     },
     {
@@ -2712,6 +3774,13 @@
             "虹のソルフェージュ",
             "♮ Melody",
             "Face to Face"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 8,
+                "note": "winter alone ver."
+            }
         ]
     },
     {
@@ -3937,6 +5006,18 @@
         "encore": [
             "Baby Sweet Berry Love",
             "FUN FUN MERRY JAM"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 12,
+                "note": "サマータイムver."
+            },
+            {
+                "part": "setlist",
+                "no": 14,
+                "note": "桜庭らいと(cv.小倉唯)ソロver."
+            }
         ]
     },
     {

@@ -307,6 +307,43 @@ button:hover { border-color: var(--yui); }
     tbody tr { transition: background .15s; }
 }
 
+/* ---- 自分の記録 ---- */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0 16px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.kpi span { display: block; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kpi b { display: block; font-size: 26px; font-weight: 600; line-height: 1.3; }
+.rec-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.rec-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+.rec-card h2 { font-size: 15px; margin: 0 0 10px; }
+.rec-bar { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; }
+.rec-bar .nm { width: 76px; flex: none; }
+.rec-bar .tr { flex: 1; height: 12px; background: var(--zebra); border-radius: 6px; overflow: hidden; }
+.rec-bar .tr i { display: block; height: 100%; }
+.rec-bar .v { flex: none; color: var(--muted); font-size: 12px; text-align: right; min-width: 104px; }
+.rec-years { display: flex; align-items: flex-end; gap: 4px; padding-top: 8px; overflow-x: auto; }
+.rec-years div { flex: 1; min-width: 30px; text-align: center; font-size: 11px; color: var(--muted); }
+.rec-years i { display: block; width: 70%; margin: 0 auto 4px; background: var(--yui); border-radius: 3px 3px 0 0; }
+.rec-years span { display: block; }
+.rec-rank { margin: 0; padding-left: 1.8em; font-size: 13px; }
+.rec-rank li { padding: 3px 0; }
+.rec-rank li span { float: right; color: var(--muted); }
+.rec-lives { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.rec-lives li { padding: 8px 0; border-top: 1px solid var(--line); }
+.rec-live { display: flex; gap: 10px; }
+.rec-live .date { flex: none; width: 76px; color: var(--muted); }
+.rec-lives .venue, .rec-lives .rec-new { margin-left: 86px; }
+.rec-lives .venue { color: var(--muted); font-size: 12px; }
+.rec-new { margin-top: 3px; color: var(--muted); }
+.rec-new b { font-weight: 500; color: var(--ink); }
+.rec-empty { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.rec-tools { margin: 0 0 10px; }
+@media (max-width: 800px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rec-grid { grid-template-columns: minmax(0, 1fr); }
+    .rec-live { flex-direction: column; gap: 0; }
+    .rec-lives .venue, .rec-lives .rec-new { margin-left: 0; }
+}
+
 /* ---- カレンダー ---- */
 .cal-today {
     background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--yui);

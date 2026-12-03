@@ -242,11 +242,33 @@ const checks = {
     };
   },
 
+  // 自分の記録：共有 URL で開き、公演数・聴いた曲の種類・初めて聴いた曲の合計を JSON から求めた値と比べる
+  async record() {
+    const [lives, songs, checklist] = await Promise.all([json('setlist.json'), json('song.json'), json('checklist.json')]);
+    const known = new Set(Object.values(checklist).flat().flatMap(g => g.lives.map(l => l.id)));
+    const picked = lives.filter(l => known.has(l.id)).sort((a, b) => a.id.localeCompare(b.id));
+    const ids = [picked[0], picked[Math.floor(picked.length / 2)], picked[picked.length - 1]].map(l => l.id);
+    const catalog = new Set(songs.map(s => s.title));
+    const heard = new Set(ids.flatMap(id => songsOf(lives.find(l => l.id === id))).filter(t => catalog.has(t)));
+    const w = await openPage('record.html?lives=' + [...ids, '9999999999'].join(','));
+    const doc = w.document;
+    await waitFor(() => doc.querySelector('#record .kpis'));
+    const kpis = [...doc.querySelectorAll('#record .kpi b')].map(b => b.textContent);
+    const fresh = [...doc.querySelectorAll('.rec-new')].reduce((n, d) => n + d.querySelectorAll('a').length, 0);
+    const empty = await openPage('record.html?lives=');
+    await waitFor(() => empty.document.querySelector('#record .rec-empty'));
+    return {
+      kpis: kpis.slice(0, 3), expectedKpis: [String(ids.length), null, String(heard.size)],
+      lives: doc.querySelectorAll('.rec-lives > li').length, fresh, bars: doc.querySelectorAll('.rec-bar').length,
+      shared: !doc.getElementById('clShared').hidden,
+    };
+  },
+
   // 全ページ共通：ナビゲーション（リンク先があり、今のページに印が付く）とフッター（データ更新の日付）
   async common() {
     const meta = await json('meta.json').catch(() => null);
     const pages = ['index.html', 'songs.html', 'writers.html', 'tour.html', 'event.html', 'calendar.html', 'my.html', 'my_c.html',
-                   'my_f.html', 'sub/setlist.html?id=' + (await json('setlist.json'))[0].id, 'sub/search.html?name=Raise',
+                   'my_f.html', 'record.html', 'sub/setlist.html?id=' + (await json('setlist.json'))[0].id, 'sub/search.html?name=Raise',
                    'sub/writer.html?name=' + encodeURIComponent('佐々木喫茶')];
     const out = {};
     for (const page of pages) {

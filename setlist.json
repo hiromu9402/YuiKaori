@@ -2988,13 +2988,9 @@
         "setlist": [
             "ta・ta・tarte♪",
             "プラチナ・パスポート",
-            {
-                "medley": [
-                    "カワルミライ",
-                    "Party Love ～おっきくなりたい～",
-                    "恋愛裁判"
-                ]
-            },
+            "カワルミライ",
+            "Party Love ～おっきくなりたい～",
+            "恋愛裁判",
             "Raise",
             "Wish"
         ],
@@ -3002,13 +2998,11 @@
             {
                 "part": "setlist",
                 "no": 3,
-                "sub": 1,
                 "short": true
             },
             {
                 "part": "setlist",
-                "no": 3,
-                "sub": 2,
+                "no": 4,
                 "short": true
             }
         ]
@@ -3023,13 +3017,9 @@
         "setlist": [
             "ta・ta・tarte♪",
             "プラチナ・パスポート",
-            {
-                "medley": [
-                    "カワルミライ",
-                    "Party Love ～おっきくなりたい～",
-                    "Yeah! めっちゃホリディ"
-                ]
-            },
+            "カワルミライ",
+            "Party Love ～おっきくなりたい～",
+            "Yeah! めっちゃホリディ",
             "Baby Sweet Berry Love",
             "Wish"
         ],
@@ -3037,13 +3027,11 @@
             {
                 "part": "setlist",
                 "no": 3,
-                "sub": 1,
                 "short": true
             },
             {
                 "part": "setlist",
-                "no": 3,
-                "sub": 2,
+                "no": 4,
                 "short": true
             }
         ]

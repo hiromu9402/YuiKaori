@@ -205,6 +205,11 @@ class PageTests(unittest.TestCase):
         self.assertEqual(r["missingAll"], r["expectedMissingAll"])
         self.assertLess(r["missingAll"], r["missing"])
         self.assertEqual(r["hiddenShown"], [])
+        # オンラインの公演で歌った曲は未回収のまま、「オンラインのみ」の印が付く
+        self.assertIsNotNone(r["online"], "唯ソロにオンラインの公演がない（確かめられない）")
+        self.assertEqual(r["online"]["missing"], r["online"]["expected"])
+        self.assertTrue(r["online"]["tagged"])
+        self.assertEqual(r["online"]["tagged"], r["online"]["expectedTagged"])
 
     def test_record(self):
         r = self.probe("record")

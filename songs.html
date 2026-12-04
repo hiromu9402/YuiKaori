@@ -136,8 +136,10 @@
                                                 return acc;
                                             }, []);
 
-                                            if (titles.includes(song.title)) {
-                                                acc.count += 1;
+                                            // 1 公演で同じ曲を 2 回歌ったときは 2 回と数える
+                                            const times = titles.filter(t => t === song.title).length;
+                                            if (times) {
+                                                acc.count += times;
                                                 if (!acc.latestDate || date > acc.latestDate) {
                                                     acc.latestDate = date;
                                                     acc.id = setlist.id;

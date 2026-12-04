@@ -175,15 +175,19 @@ const checks = {
       return [...w.document.querySelectorAll('#liveInfo .song')].map(li => [
         li.querySelector('.title').textContent, li.querySelector('.tag.first, .tag.cnt').textContent]);
     };
+    // 歌った回数で数える（1 公演で同じ曲を 2 回歌ったら、その公演の中で上から順に数える）
     const expectedOf = id => {
-      const upTo = lives.slice(0, lives.findIndex(l => l.id === id) + 1);
+      const before = lives.slice(0, lives.findIndex(l => l.id === id)).flatMap(songsOf);
+      const seen = [];
       return songsOf(lives.find(l => l.id === id)).map(title => {
-        const n = upTo.filter(l => songsOf(l).includes(title)).length;
+        seen.push(title);
+        const n = before.filter(t => t === title).length + seen.filter(t => t === title).length;
         return [title, n === 1 ? '初披露' : `${n}回目`];
       });
     };
-    // 最初の公演・中ほどの公演・最後の公演
-    const picks = [lives[0], lives[Math.floor(lives.length / 2)], lives[lives.length - 1]].map(l => l.id);
+    // 最初の公演・中ほどの公演・最後の公演と、同じ曲を 2 回歌った公演（あれば）
+    const twice = lives.find(l => new Set(songsOf(l)).size < songsOf(l).length);
+    const picks = [lives[0], lives[Math.floor(lives.length / 2)], lives[lives.length - 1], twice].filter(Boolean).map(l => l.id);
     const out = {};
     for (const id of picks) out[id] = { actual: await labelsOf(id), expected: expectedOf(id) };
 

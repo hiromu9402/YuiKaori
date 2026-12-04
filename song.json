@@ -274,7 +274,8 @@
         "videolink": "",
         "otherlink": "",
         "call": "raise",
-        "info": "「Raise」のアルバムバージョン。"
+        "info": "「Raise」のアルバムバージョン。",
+        "same_as": "Raise"
     },
     {
         "title": "Honey♥Come!!",
@@ -857,7 +858,8 @@
         "videolink": "",
         "otherlink": "",
         "call": "",
-        "info": ""
+        "info": "",
+        "cover": true
     },
     {
         "title": "ハピネス*センセーション",
@@ -1594,7 +1596,8 @@
         "videolink": "",
         "otherlink": "",
         "call": "baby-sweet-berry-love",
-        "info": "「Baby Sweet Berry Love」のリアレンジ版。"
+        "info": "「Baby Sweet Berry Love」のリアレンジ版。",
+        "same_as": "Baby Sweet Berry Love"
     },
     {
         "title": "Raise ～Bloomy ver.～",
@@ -1610,7 +1613,8 @@
         "videolink": "H8ibJngrCvM",
         "otherlink": "",
         "call": "raise",
-        "info": "「Raise」のリアレンジ版。"
+        "info": "「Raise」のリアレンジ版。",
+        "same_as": "Raise"
     },
     {
         "title": "恋のオーバーテイク",
@@ -2496,7 +2500,8 @@
         "videolink": "",
         "otherlink": "",
         "call": "",
-        "info": "「ハツコイメイズ」の小倉唯ソロ版。"
+        "info": "「ハツコイメイズ」の小倉唯ソロ版。",
+        "same_as": "ハツコイメイズ"
     },
     {
         "title": "Shiny Blue (Right on! Dream ver.)",
@@ -2512,7 +2517,8 @@
         "videolink": "",
         "otherlink": "",
         "call": "",
-        "info": "「Shiny Blue」の石原夏織ソロ版。"
+        "info": "「Shiny Blue」の石原夏織ソロ版。",
+        "same_as": "Shiny Blue"
     },
     {
         "title": "Blooming Flower",
@@ -3072,7 +3078,8 @@
         "videolink": "",
         "otherlink": "",
         "call": "",
-        "info": "「Plastic Smile」のピアノアレンジ版。CD のみのボーナストラック。"
+        "info": "「Plastic Smile」のピアノアレンジ版。CD のみのボーナストラック。",
+        "same_as": "Plastic Smile"
     },
     {
         "title": "Cherish",
@@ -3426,7 +3433,8 @@
         "videolink": "",
         "otherlink": "",
         "call": "463395320",
-        "info": "「Blooming Flower」のピアノアレンジ版。"
+        "info": "「Blooming Flower」のピアノアレンジ版。",
+        "same_as": "Blooming Flower"
     },
     {
         "title": "星眼鏡",
@@ -3502,7 +3510,8 @@
         "videolink": "",
         "otherlink": "",
         "call": "toshishita-no-otokonoko",
-        "info": ""
+        "info": "",
+        "cover": true
     },
     {
         "title": "ASOBO-YO運命論序説",
@@ -3607,7 +3616,8 @@
         "videolink": "",
         "otherlink": "",
         "call": "",
-        "info": ""
+        "info": "",
+        "cover": true
     },
     {
         "title": "すーぱーとくべつみらくるパフェ♡",

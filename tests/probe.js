@@ -11,6 +11,9 @@ const json = name => fetch(name).then(r => r.json());
 const fullSongsOf = live => ['setlist', 'encore', 'Wencore'].flatMap(k => arr(live[k]).filter(Boolean)
   .map((t, i) => (typeof t === 'string' && !arr(live.marks).some(m => m.short && m.part === k && m.no === i + 1 && !m.sub)) ? t : null)
   .filter(Boolean));
+// 別バージョン（same_as）を元の曲名にする関数と、未回収・回収率で数える曲（別バージョンとカバー曲を除く）
+const baseOf = songs => { const m = new Map(songs.filter(s => s.same_as).map(s => [s.title, s.same_as])); return t => m.get(t) || t; };
+const countedSongsIn = songs => songs.filter(s => !s.same_as && !s.cover);
 const partialSongsOf = live => ['setlist', 'encore', 'Wencore'].flatMap(k => arr(live[k]).filter(Boolean)
   .flatMap((t, i) => typeof t === 'object' ? t.medley
     : arr(live.marks).some(m => m.short && m.part === k && m.no === i + 1 && !m.sub) ? [t] : []));
@@ -261,11 +264,15 @@ const checks = {
   // 未回収チェック：ショート・メドレーで歌った曲は最初は未回収で、印が付く。切り替えると回収済みになる
   async checklist() {
     const [lives, songs, checklist] = await Promise.all([json('setlist.json'), json('song.json'), json('checklist.json')]);
-    const yui = new Set(songs.filter(s => s.artist === '小倉唯').map(s => s.title));
+    const yui = new Set(countedSongsIn(songs).filter(s => s.artist === '小倉唯').map(s => s.title));
+    const base = baseOf(songs);
     const ids = checklist['小倉唯'].flatMap(g => g.lives.map(l => l.id));
     // ショート・メドレーだけで歌った唯ソロの曲がある公演を選ぶ
-    const live = lives.find(l => ids.includes(l.id) && partialSongsOf(l).some(t => yui.has(t) && !fullSongsOf(l).includes(t)));
-    const full = new Set(fullSongsOf(live)), all = new Set(songsOf(live));
+    const fullOf = l => fullSongsOf(l).map(base), partialOf = l => partialSongsOf(l).map(base);
+    const live = lives.find(l => ids.includes(l.id) && partialOf(l).some(t => yui.has(t) && !fullOf(l).includes(t)));
+    const full = new Set(fullOf(live)), all = new Set(songsOf(live).map(base));
+    // 別バージョンとカバー曲は、未回収の一覧に出ない
+    const hidden = songs.filter(s => s.artist === '小倉唯' && (s.same_as || s.cover)).map(s => s.title);
     try { localStorage.removeItem('yk-count-partial'); } catch (e) {}
     const w = await openPage('my.html?lives=' + live.id);
     const doc = w.document;
@@ -279,7 +286,7 @@ const checks = {
     const missingAll = items().map(li => li.querySelector('a').textContent);
     toggle.click();
     return {
-      live: live.id, toggleDefault,
+      live: live.id, toggleDefault, hiddenShown: missingAll.concat(missing).filter(t => hidden.includes(t)),
       missing: missing.length, expectedMissing: [...yui].filter(t => !full.has(t)).length,
       tagged: tagged.sort(), expectedTagged: [...yui].filter(t => !full.has(t) && all.has(t)).sort(),
       missingAll: missingAll.length, expectedMissingAll: [...yui].filter(t => !all.has(t)).length,
@@ -292,11 +299,12 @@ const checks = {
     const known = new Set(Object.values(checklist).flat().flatMap(g => g.lives.map(l => l.id)));
     const picked = lives.filter(l => known.has(l.id)).sort((a, b) => a.id.localeCompare(b.id));
     const ids = [picked[0], picked[Math.floor(picked.length / 2)], picked[picked.length - 1]].map(l => l.id);
-    const catalog = new Set(songs.map(s => s.title));
+    const catalog = new Set(countedSongsIn(songs).map(s => s.title));
+    const base = baseOf(songs);
     // 最初はショート・メドレーを数えない
     try { localStorage.removeItem('yk-count-partial'); } catch (e) {}
-    const heard = new Set(ids.flatMap(id => fullSongsOf(lives.find(l => l.id === id))).filter(t => catalog.has(t)));
-    const heardAll = new Set(ids.flatMap(id => songsOf(lives.find(l => l.id === id))).filter(t => catalog.has(t)));
+    const heard = new Set(ids.flatMap(id => fullSongsOf(lives.find(l => l.id === id))).map(base).filter(t => catalog.has(t)));
+    const heardAll = new Set(ids.flatMap(id => songsOf(lives.find(l => l.id === id))).map(base).filter(t => catalog.has(t)));
     const w = await openPage('record.html?lives=' + [...ids, '9999999999'].join(','));
     const doc = w.document;
     await waitFor(() => doc.querySelector('#record .kpis'));

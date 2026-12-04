@@ -136,7 +136,17 @@ function setCountPartial(on) {
   refreshLives();
 }
 
-// 公演で歌った曲を、フルで歌ったもの（full）と、ショートかメドレーの中で歌ったもの（partial）に分ける
+// 別バージョン（song.json の same_as）は元の曲として数える。カバー曲（cover）は数えない。
+let baseTitleOf = new Map();
+function setSongRules(songs) {
+  baseTitleOf = new Map(songs.filter(song => song.same_as).map(song => [song.title, song.same_as]));
+}
+const baseTitle = title => baseTitleOf.get(title) || title;
+// 未回収・回収率で数える曲（別バージョンとカバー曲を除く）
+const isCountedSong = song => !song.same_as && !song.cover;
+
+// 公演で歌った曲を、フルで歌ったもの（full）と、ショートかメドレーの中で歌ったもの（partial）に分ける。
+// 別バージョンは元の曲名に置きかえる。
 function liveSongs(live) {
   const marks = live.marks || [];
   const isShort = (part, no, sub) => marks.some(m => m.short && m.part === part && m.no === no && (m.sub || 0) === sub);
@@ -146,9 +156,9 @@ function liveSongs(live) {
     if (!Array.isArray(arr)) arr = arr ? [arr] : [];
     arr.forEach((item, i) => {
       if (typeof item === 'string') {
-        (isShort(part, i + 1, 0) ? partial : full).push(item);
+        (isShort(part, i + 1, 0) ? partial : full).push(baseTitle(item));
       } else if (item && Array.isArray(item.medley)) {
-        partial.push(...item.medley);
+        partial.push(...item.medley.map(baseTitle));
       }
     });
   });
@@ -284,7 +294,8 @@ async function initChecklistPage(artist) {
   const [songs, setlists, checklist] = await Promise.all(
     [fetchJSON('song.json'), fetchJSON('setlist.json'), fetchJSON('checklist.json')]);
   renderChecklist(document.getElementById('checklist'), checklist[artist] || []);
-  songData = songs.filter(song => song.artist === artist);
+  setSongRules(songs);
+  songData = songs.filter(song => song.artist === artist && isCountedSong(song));
   setlistData = setlists;
   initCheckedLives(checklist);
   document.querySelectorAll('.cl-partial-toggle').forEach(cb => { cb.checked = countPartial; });
@@ -293,7 +304,7 @@ async function initChecklistPage(artist) {
 
 // ---- 自分の記録（record.html） ----
 // 未回収チェックで選んだ公演から、行った公演の数・回収率・よく聴いた曲・いつ回収したかを出す。
-// 曲は楽曲一覧（song.json）の曲だけを数える（カバーやほかの歌手の曲は数えない）。
+// 曲は楽曲一覧（song.json）の曲だけを数える（カバー曲は数えず、別バージョンは元の曲として数える）。
 
 const RECORD_ARTISTS = [['小倉唯', '唯ソロ', 'var(--yui)'], ['石原夏織', '夏織ソロ', 'var(--kaori)'], ['ゆいかおり', 'ゆいかおり', 'var(--yuikaori)']];
 
@@ -398,7 +409,8 @@ function renderRecord() {
 async function initRecordPage() {
   const [songs, setlists, checklist] = await Promise.all(
     [fetchJSON('song.json'), fetchJSON('setlist.json'), fetchJSON('checklist.json')]);
-  songData = songs;
+  setSongRules(songs);
+  songData = songs.filter(isCountedSong);
   setlistData = setlists;
   refreshLives = renderRecord;
   initCheckedLives(checklist);

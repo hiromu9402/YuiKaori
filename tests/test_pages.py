@@ -200,6 +200,7 @@ class PageTests(unittest.TestCase):
         self.assertEqual(r["tagged"], r["expectedTagged"])
         self.assertEqual(r["missingAll"], r["expectedMissingAll"])
         self.assertLess(r["missingAll"], r["missing"])
+        self.assertEqual(r["hiddenShown"], [])
 
     def test_record(self):
         r = self.probe("record")

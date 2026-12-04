@@ -1103,20 +1103,66 @@
             "チョコレート・メモリアル",
             "バレンタイン・キッス",
             "アップル・ガール",
-            "いつだって Call Me!",
-            "君が好きです",
+            {
+                "medley": [
+                    "いつだって Call Me!",
+                    "君が好きです"
+                ]
+            },
             "赤いリボン",
             "雨の森はウソつき",
             {
                 "medley": [
                     "赤いスイートピー",
                     "少女A",
-                    "タッチ",
-                    "年下の男の子"
+                    "タッチ"
                 ]
             },
+            "年下の男の子",
             "パンドラ♡ショコラ",
             "チョコレート・メモリアル"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 1,
+                "note": "音源 ver."
+            },
+            {
+                "part": "setlist",
+                "no": 4,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 4,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "オーケストラ ver."
+            }
         ]
     },
     {
@@ -1130,20 +1176,66 @@
             "チョコレート・メモリアル",
             "バレンタイン・キッス",
             "アップル・ガール",
-            "いつだって Call Me!",
-            "君が好きです",
+            {
+                "medley": [
+                    "いつだって Call Me!",
+                    "君が好きです"
+                ]
+            },
             "ショコラ",
             "雨の森はウソつき",
             {
                 "medley": [
                     "赤いスイートピー",
                     "少女A",
-                    "タッチ",
-                    "年下の男の子"
+                    "タッチ"
                 ]
             },
+            "年下の男の子",
             "パンドラ♡ショコラ",
             "チョコレート・メモリアル"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 1,
+                "note": "音源 ver."
+            },
+            {
+                "part": "setlist",
+                "no": 4,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 4,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "sub": 1,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "sub": 2,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 7,
+                "sub": 3,
+                "short": true
+            },
+            {
+                "part": "setlist",
+                "no": 10,
+                "note": "オーケストラ ver."
+            }
         ]
     },
     {

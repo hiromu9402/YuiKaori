@@ -11,7 +11,7 @@
 <body>
 <nav class="gnav"><a class="brand" href="index.html">ゆいかおり DB</a><a href="songs.html">楽曲一覧</a><a href="writers.html">作家</a><a href="tour.html">ツアー比較</a><a href="event.html">イベント検索</a><a href="calendar.html">カレンダー</a><span class="group"><a href="my.html" class="on">唯ソロ</a><a href="my_c.html">夏織ソロ</a><a href="my_f.html">ゆいかおり</a></span><a href="record.html">自分の記録</a></nav>
     <h1>未回収楽曲チェックツール</h1>
-    <p class="hint">ツアー名を押すと公演のボタンが開きます。行った公演を選ぶと、その公演で一度も聴いていない曲（未回収楽曲）が出ます。曲名を押すと、その曲を披露した公演の一覧が開きます。選んだ公演はこのブラウザに保存され、次に開いたときも残ります（3 ページ共通）。「URL をコピー」で、別の端末に移したり人に見せたりできます。</p>
+    <p class="hint">ツアー名を押すと公演のボタンが開きます。行った公演を選ぶと、その公演で一度も聴いていない曲（未回収楽曲）が出ます。曲名を押すと、その曲を披露した公演の一覧が開きます。ショートやメドレーで歌った曲は、最初は未回収として数えます（「ショート・メドレーも回収済みにする」で切り替え）。選んだ公演はこのブラウザに保存され、次に開いたときも残ります（3 ページ共通）。「URL をコピー」で、別の端末に移したり人に見せたりできます。</p>
     <div class="cl-shared" id="clShared" hidden><span>共有された選択（<span class="cl-shared-count"></span>）を表示しています。変えても自分の記録には保存されません。</span><span class="cl-shared-buttons"><button type="button" onclick="saveSharedLives()">自分の記録として保存</button><button type="button" onclick="backToMyLives()">自分の記録に戻る</button></span></div>
     <div class="cl-layout">
         <div>
@@ -20,6 +20,7 @@
         </div>
         <aside class="cl-result" id="clResult">
             <div class="cl-head"><span class="cl-summary">公演を選ぶと、まだ聴いていない曲が出ます</span><span class="cl-head-buttons"><button type="button" class="cl-copy" onclick="copyChecklistUrl(this)" hidden>URL をコピー</button><button type="button" class="cl-clear" onclick="clearChecklist()" hidden>選択をすべて外す</button></span></div>
+            <label class="cl-partial"><input type="checkbox" class="cl-partial-toggle" onchange="setCountPartial(this.checked)">ショート・メドレーも回収済みにする</label>
             <div id="searchResults" class="result"></div>
         </aside>
     </div>

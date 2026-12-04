@@ -336,7 +336,12 @@ button:hover { border-color: var(--yui); }
 .rec-new { margin-top: 3px; color: var(--muted); }
 .rec-new b { font-weight: 500; color: var(--ink); }
 .rec-empty { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
-.rec-tools { margin: 0 0 10px; }
+.rec-tools { margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+/* ショート・メドレーを回収済みにするかの切り替え */
+.cl-partial { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin: 6px 0 0; cursor: pointer; }
+.rec-tools .cl-partial { margin: 0; }
+.cl-partial input { margin: 0; }
+.result .partial-tag { margin-left: 6px; font-size: 11px; color: var(--muted); white-space: nowrap; }
 @media (max-width: 800px) {
     .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rec-grid { grid-template-columns: minmax(0, 1fr); }

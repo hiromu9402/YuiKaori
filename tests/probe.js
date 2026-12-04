@@ -7,6 +7,13 @@ const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
 const songsOf = live => ['setlist', 'encore', 'Wencore']
   .flatMap(k => arr(live[k]).filter(Boolean).flatMap(t => typeof t === 'object' ? t.medley : [t]));
 const json = name => fetch(name).then(r => r.json());
+// フルで歌った曲（ショートの印がなく、メドレーでもない）と、ショート・メドレーで歌った曲
+const fullSongsOf = live => ['setlist', 'encore', 'Wencore'].flatMap(k => arr(live[k]).filter(Boolean)
+  .map((t, i) => (typeof t === 'string' && !arr(live.marks).some(m => m.short && m.part === k && m.no === i + 1 && !m.sub)) ? t : null)
+  .filter(Boolean));
+const partialSongsOf = live => ['setlist', 'encore', 'Wencore'].flatMap(k => arr(live[k]).filter(Boolean)
+  .flatMap((t, i) => typeof t === 'object' ? t.medley
+    : arr(live.marks).some(m => m.short && m.part === k && m.no === i + 1 && !m.sub) ? [t] : []));
 
 async function waitFor(fn, timeout = 20000) {
   const start = Date.now();
@@ -251,6 +258,34 @@ const checks = {
     };
   },
 
+  // 未回収チェック：ショート・メドレーで歌った曲は最初は未回収で、印が付く。切り替えると回収済みになる
+  async checklist() {
+    const [lives, songs, checklist] = await Promise.all([json('setlist.json'), json('song.json'), json('checklist.json')]);
+    const yui = new Set(songs.filter(s => s.artist === '小倉唯').map(s => s.title));
+    const ids = checklist['小倉唯'].flatMap(g => g.lives.map(l => l.id));
+    // ショート・メドレーだけで歌った唯ソロの曲がある公演を選ぶ
+    const live = lives.find(l => ids.includes(l.id) && partialSongsOf(l).some(t => yui.has(t) && !fullSongsOf(l).includes(t)));
+    const full = new Set(fullSongsOf(live)), all = new Set(songsOf(live));
+    try { localStorage.removeItem('yk-count-partial'); } catch (e) {}
+    const w = await openPage('my.html?lives=' + live.id);
+    const doc = w.document;
+    const items = () => [...doc.querySelectorAll('#searchResults li')];
+    await waitFor(() => items().length);
+    const missing = items().map(li => li.querySelector('a').textContent);
+    const tagged = items().filter(li => li.querySelector('.partial-tag')).map(li => li.querySelector('a').textContent);
+    const toggle = doc.querySelector('.cl-partial-toggle');
+    const toggleDefault = toggle.checked;
+    toggle.click();
+    const missingAll = items().map(li => li.querySelector('a').textContent);
+    toggle.click();
+    return {
+      live: live.id, toggleDefault,
+      missing: missing.length, expectedMissing: [...yui].filter(t => !full.has(t)).length,
+      tagged: tagged.sort(), expectedTagged: [...yui].filter(t => !full.has(t) && all.has(t)).sort(),
+      missingAll: missingAll.length, expectedMissingAll: [...yui].filter(t => !all.has(t)).length,
+    };
+  },
+
   // 自分の記録：共有 URL で開き、公演数・聴いた曲の種類・初めて聴いた曲の合計を JSON から求めた値と比べる
   async record() {
     const [lives, songs, checklist] = await Promise.all([json('setlist.json'), json('song.json'), json('checklist.json')]);
@@ -258,16 +293,26 @@ const checks = {
     const picked = lives.filter(l => known.has(l.id)).sort((a, b) => a.id.localeCompare(b.id));
     const ids = [picked[0], picked[Math.floor(picked.length / 2)], picked[picked.length - 1]].map(l => l.id);
     const catalog = new Set(songs.map(s => s.title));
-    const heard = new Set(ids.flatMap(id => songsOf(lives.find(l => l.id === id))).filter(t => catalog.has(t)));
+    // 最初はショート・メドレーを数えない
+    try { localStorage.removeItem('yk-count-partial'); } catch (e) {}
+    const heard = new Set(ids.flatMap(id => fullSongsOf(lives.find(l => l.id === id))).filter(t => catalog.has(t)));
+    const heardAll = new Set(ids.flatMap(id => songsOf(lives.find(l => l.id === id))).filter(t => catalog.has(t)));
     const w = await openPage('record.html?lives=' + [...ids, '9999999999'].join(','));
     const doc = w.document;
     await waitFor(() => doc.querySelector('#record .kpis'));
     const kpis = [...doc.querySelectorAll('#record .kpi b')].map(b => b.textContent);
     const fresh = [...doc.querySelectorAll('.rec-new')].reduce((n, d) => n + d.querySelectorAll('a').length, 0);
+    // 切り替えると、ショート・メドレーも聴いた曲に数える
+    const toggle = doc.querySelector('.cl-partial-toggle');
+    const toggleDefault = toggle.checked;
+    toggle.click();
+    const kpisAll = [...doc.querySelectorAll('#record .kpi b')].map(b => b.textContent);
+    toggle.click();
     const empty = await openPage('record.html?lives=');
     await waitFor(() => empty.document.querySelector('#record .rec-empty'));
     return {
       kpis: kpis.slice(0, 3), expectedKpis: [String(ids.length), null, String(heard.size)],
+      toggleDefault, kpiAll: kpisAll[2], expectedAll: String(heardAll.size),
       lives: doc.querySelectorAll('.rec-lives > li').length, fresh, bars: doc.querySelectorAll('.rec-bar').length,
       shared: !doc.getElementById('clShared').hidden,
     };

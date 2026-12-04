@@ -124,18 +124,41 @@ async function copyChecklistUrl(button) {
   }
 }
 
-// setlist / encore / Wencore（配列または文字列）から、メドレーを展開した曲名の一覧を作る
-function extractSongs(arr) {
-  if (!Array.isArray(arr)) arr = arr ? [arr] : [];
-  const songs = [];
-  arr.forEach(item => {
-    if (typeof item === 'string') {
-      songs.push(item);
-    } else if (item && Array.isArray(item.medley)) {
-      songs.push(...item.medley);
-    }
+// ショートやメドレーで歌った曲を回収済みにするか（最初は未回収として数える）。このブラウザに覚えておく。
+const PARTIAL_KEY = 'yk-count-partial';
+let countPartial = false;
+try { countPartial = localStorage.getItem(PARTIAL_KEY) === '1'; } catch (e) {}
+
+function setCountPartial(on) {
+  countPartial = on;
+  try { localStorage.setItem(PARTIAL_KEY, on ? '1' : '0'); } catch (e) {}
+  document.querySelectorAll('.cl-partial-toggle').forEach(cb => { cb.checked = on; });
+  refreshLives();
+}
+
+// 公演で歌った曲を、フルで歌ったもの（full）と、ショートかメドレーの中で歌ったもの（partial）に分ける
+function liveSongs(live) {
+  const marks = live.marks || [];
+  const isShort = (part, no, sub) => marks.some(m => m.short && m.part === part && m.no === no && (m.sub || 0) === sub);
+  const full = [], partial = [];
+  ['setlist', 'encore', 'Wencore'].forEach(part => {
+    let arr = live[part];
+    if (!Array.isArray(arr)) arr = arr ? [arr] : [];
+    arr.forEach((item, i) => {
+      if (typeof item === 'string') {
+        (isShort(part, i + 1, 0) ? partial : full).push(item);
+      } else if (item && Array.isArray(item.medley)) {
+        partial.push(...item.medley);
+      }
+    });
   });
-  return songs;
+  return { full, partial };
+}
+
+// 回収済みとして数える曲（切り替えに合わせて、ショート・メドレーを含めるかが変わる）
+function countedSongs(live) {
+  const { full, partial } = liveSongs(live);
+  return countPartial ? full.concat(partial) : full;
 }
 
 function renderChecklist(container, groups) {
@@ -229,12 +252,11 @@ function checkMissingSongs() {
   if (!songData || !setlistData) {
     return;
   }
-  const missingSongs = songData.map(song => song.title).filter(title => {
-    return !setlistData.some(event => {
-      if (!checkedIds.includes(event.id)) return false;
-      return ['setlist', 'encore', 'Wencore'].some(section => extractSongs(event[section]).includes(title));
-    });
-  });
+  const checkedLiveData = setlistData.filter(event => checkedIds.includes(event.id));
+  const counted = new Set(checkedLiveData.flatMap(countedSongs));
+  // ショート・メドレーだけで聴いた曲（未回収として数えるときに、印を付ける）
+  const partialOnly = new Set(checkedLiveData.flatMap(live => liveSongs(live).partial));
+  const missingSongs = songData.map(song => song.title).filter(title => !counted.has(title));
   searchResults.innerHTML = '';
   const count = document.createElement('p');
   count.textContent = `未回収楽曲数: ${missingSongs.length}`;
@@ -245,6 +267,12 @@ function checkMissingSongs() {
     link.href = `sub/search.html?name=${encodeURIComponent(title)}`;
     link.textContent = title;
     item.appendChild(link);
+    if (partialOnly.has(title)) {
+      const tag = document.createElement('span');
+      tag.className = 'partial-tag';
+      tag.textContent = 'ショート・メドレーのみ';
+      item.appendChild(tag);
+    }
     list.appendChild(item);
   });
   searchResults.append(count, list);
@@ -259,6 +287,7 @@ async function initChecklistPage(artist) {
   songData = songs.filter(song => song.artist === artist);
   setlistData = setlists;
   initCheckedLives(checklist);
+  document.querySelectorAll('.cl-partial-toggle').forEach(cb => { cb.checked = countPartial; });
   applyCheckedLives();
 }
 
@@ -303,7 +332,7 @@ function renderRecord() {
   const firstNew = new Map(); // 公演 ID → その公演で初めて聴いた曲
   lives.forEach(live => {
     const fresh = [];
-    ['setlist', 'encore', 'Wencore'].flatMap(section => extractSongs(live[section])).forEach(title => {
+    countedSongs(live).forEach(title => {
       if (!catalog.has(title)) return;
       if (!heard.has(title) && !fresh.includes(title)) fresh.push(title);
       heard.set(title, (heard.get(title) || 0) + 1);
@@ -373,5 +402,6 @@ async function initRecordPage() {
   setlistData = setlists;
   refreshLives = renderRecord;
   initCheckedLives(checklist);
+  document.querySelectorAll('.cl-partial-toggle').forEach(cb => { cb.checked = countPartial; });
   renderRecord();
 }

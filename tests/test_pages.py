@@ -192,6 +192,15 @@ class PageTests(unittest.TestCase):
         self.assertEqual(len(r["searchLinks"]), r["searchExpected"])
         self.assertTrue(all(ok for _, ok in r["searchLinks"]))
 
+    def test_checklist_partial_toggle(self):
+        r = self.probe("checklist")
+        self.assertFalse(r["toggleDefault"])
+        self.assertEqual(r["missing"], r["expectedMissing"])
+        self.assertTrue(r["tagged"])
+        self.assertEqual(r["tagged"], r["expectedTagged"])
+        self.assertEqual(r["missingAll"], r["expectedMissingAll"])
+        self.assertLess(r["missingAll"], r["missing"])
+
     def test_record(self):
         r = self.probe("record")
         self.assertEqual(r["kpis"][0], r["expectedKpis"][0])
@@ -201,6 +210,9 @@ class PageTests(unittest.TestCase):
         self.assertEqual(r["fresh"], int(r["expectedKpis"][2]))
         self.assertEqual(r["bars"], 3)
         self.assertTrue(r["shared"])
+        # ショート・メドレーは最初は数えず、切り替えると数える
+        self.assertFalse(r["toggleDefault"])
+        self.assertEqual(r["kpiAll"], r["expectedAll"])
 
     def test_navigation_and_footer(self):
         r = self.probe("common")

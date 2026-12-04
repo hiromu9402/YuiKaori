@@ -47,14 +47,17 @@ async function loadLiveInfo() {
     const catalog = new Set(songs.map(s => s.title));
     const byDate = [...lives].sort((a, b) => a.id.localeCompare(b.id));
 
-    // この公演までの披露回数（公演IDは日付順なので、ID順に数える）
+    // この曲までの披露回数（公演IDは日付順なので、ID順に数える）。
+    // 1 公演で同じ曲を 2 回歌ったときは 2 回と数え、この公演の中では上から順に数える。
+    const before = new Map();
+    for (const x of byDate) {
+        if (x.id === id) break;
+        songsOf(x).forEach(t => before.set(t, (before.get(t) || 0) + 1));
+    }
+    const inThisLive = new Map();
     const countUpTo = title => {
-        let n = 0;
-        for (const x of byDate) {
-            if (songsOf(x).includes(title)) n++;
-            if (x.id === id) break;
-        }
-        return n;
+        inThisLive.set(title, (inThisLive.get(title) || 0) + 1);
+        return (before.get(title) || 0) + inThisLive.get(title);
     };
     const songRow = (title, no, mark) => {
         const n = countUpTo(title);

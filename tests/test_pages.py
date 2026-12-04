@@ -163,8 +163,12 @@ class PageTests(unittest.TestCase):
         for live_id, v in r["lives"].items():
             with self.subTest(live=live_id):
                 self.assertEqual(v["actual"], v["expected"])
+        # 最初の公演では、どの曲も最初に歌ったところが「初披露」（同じ公演で 2 回目に歌ったところは「2回目」）
         first = r["lives"][self.lives[0]["id"]]["actual"]
-        self.assertTrue(all(label == "初披露" for _, label in first))
+        seen = set()
+        for title, label in first:
+            self.assertEqual(label, "2回目" if title in seen else "初披露", title)
+            seen.add(title)
         self.assertEqual(r["notFound"], "指定された公演が見つかりません。")
         self.assertEqual(r["noId"], "公演が指定されていません。")
 

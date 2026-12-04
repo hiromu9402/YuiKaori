@@ -55,7 +55,8 @@ async function searchSetlist() {
         .map(url => fetch(url).then(r => r.json())));
     const matching = lives.filter(live => positions(live, name).length > 0)
         .sort((a, b) => b.id.localeCompare(a.id));
-    const count = matching.length;
+    // 披露回数は歌った回数（1 公演で 2 回歌ったときは 2 回）
+    const count = matching.reduce((n, live) => n + positions(live, name).length, 0);
     document.title = `「${name}」の披露一覧`;
     // 見出しの文字は以前と同じ形にしておく
     document.getElementById('title').innerText = `「${name}」の披露一覧：${count}回`;
@@ -93,15 +94,15 @@ async function searchSetlist() {
     // 初披露・最終披露と、年ごとの披露回数
     const oldest = matching[matching.length - 1], newest = matching[0];
     const perYear = {};
-    matching.forEach(live => { const y = ymd(live.date)[0]; perYear[y] = (perYear[y] || 0) + 1; });
+    matching.forEach(live => { const y = ymd(live.date)[0]; perYear[y] = (perYear[y] || 0) + positions(live, name).length; });
     const years = Object.keys(perYear).map(Number);
     const allYears = [];
     for (let y = Math.min(...years); y <= Math.max(...years); y++) allYears.push(y);
     const max = Math.max(...Object.values(perYear));
     const card = (label, live) => `<a href="setlist.html?id=${encodeURIComponent(live.id)}"><small>${label}</small>${withWeekday(live.date)}<span>${esc(live.LIVEtitle)}</span></a>`;
     document.getElementById('stats').innerHTML = `
-      <div class="sr-stats${count === 1 ? ' one' : ''}">
-        ${count === 1 ? card('披露した公演', oldest) : card('初披露', oldest) + card('最終披露', newest)}
+      <div class="sr-stats${matching.length === 1 ? ' one' : ''}">
+        ${matching.length === 1 ? card('披露した公演', oldest) : card('初披露', oldest) + card('最終披露', newest)}
       </div>
       ${allYears.length < 2 ? '' : `<div class="sr-years"><h3>年ごとの披露回数</h3><div class="bars">${allYears.map(y =>
           `<div class="bar" title="${y}年 ${perYear[y] || 0}回"><span class="n">${perYear[y] || ''}</span><span class="b" style="height:${Math.round((perYear[y] || 0) / max * 100)}%"></span><span class="y">${String(y).slice(2)}</span></div>`).join('')}</div></div>`}`;

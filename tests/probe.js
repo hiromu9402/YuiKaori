@@ -100,9 +100,18 @@ const checks = {
   // ツアー比較：セットリストのページの「ツアー比較で見る」から開くと、そのツアーが選ばれている
   async tour() {
     const lives = await json('setlist.json');
+    const comparable = new Set((await json('tours.json')).groups.flatMap(g => g.tours));
     const byTour = {};
     lives.forEach(l => { if (l.tourtitle) (byTour[l.tourtitle] = byTour[l.tourtitle] || []).push(l); });
-    const [tour, members] = Object.entries(byTour).find(([, ls]) => ls.length > 1);
+    const [tour, members] = Object.entries(byTour).find(([t, ls]) => ls.length > 1 && comparable.has(t));
+    // ツアー比較に載っていないシリーズの公演には、リンクを出さない
+    const [, others] = Object.entries(byTour).find(([t, ls]) => ls.length > 1 && !comparable.has(t)) || [];
+    let otherLinks = null;
+    if (others) {
+      const o = await openPage(`sub/setlist.html?id=${encodeURIComponent(others[0].id)}`);
+      await waitFor(() => o.document.querySelector('.sl-same'));
+      otherLinks = [...o.document.querySelectorAll('.actions a')].filter(a => a.textContent.includes('ツアー比較')).length;
+    }
     const s = await openPage(`sub/setlist.html?id=${encodeURIComponent(members[0].id)}`);
     const link = await waitFor(() => [...s.document.querySelectorAll('.actions a')].find(a => a.textContent.includes('ツアー比較')));
     const w = await openPage(link.href);
@@ -111,7 +120,7 @@ const checks = {
       return el && el.value ? el : null;
     });
     const rows = await stableRows(w.document, '#concertTable tr, #setlistContainer tr');
-    return { tour, selected: select.value, concerts: members.length, rows };
+    return { tour, selected: select.value, concerts: members.length, rows, otherLinks };
   },
 
   // イベント検索：年と大分類で絞り込むと、表の行がすべて条件に合い、件数の表示とも合う

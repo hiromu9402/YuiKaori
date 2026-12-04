@@ -34,9 +34,10 @@ async function loadLiveInfo() {
         liveInfo.innerHTML = '<p>公演が指定されていません。</p>';
         return;
     }
-    const [lives, songs] = await Promise.all([
+    const [lives, songs, tours] = await Promise.all([
         fetch('../setlist.json').then(r => r.json()),
         fetch('../song.json').then(r => r.json()),
+        fetch('../tours.json').then(r => r.json()),
     ]);
     const live = lives.find(item => item.id === id);
     if (!live) {
@@ -87,6 +88,8 @@ async function loadLiveInfo() {
     const index = sameArtist.findIndex(x => x.id === id);
     const prev = sameArtist[index - 1], next = sameArtist[index + 1];
     const tour = live.tourtitle ? byDate.filter(x => x.tourtitle === live.tourtitle) : [];
+    // ツアー比較のページに載っているシリーズだけ「ツアー比較で見る」を出す
+    const comparable = tours.groups.some(g => g.tours.includes(live.tourtitle));
     document.title = `${live.LIVEtitle} セットリスト`;
 
     liveInfo.innerHTML = `
@@ -96,7 +99,7 @@ async function loadLiveInfo() {
           <h2>${esc(live.LIVEtitle)}</h2>
           <div class="meta"><span><b>${y}年${m}月${d}日（${WEEKDAYS[new Date(y, m - 1, d).getDay()]}）</b></span>
             <span>${esc(live.venue)}</span><span>${esc(artists.join('・'))}</span><span>全${songsOf(live).length}曲</span></div>
-          ${tour.length > 1 ? `<div class="actions"><a href="../tour.html?tour=${encodeURIComponent(live.tourtitle)}">ツアー比較で見る</a></div>` : ''}
+          ${tour.length > 1 && comparable ? `<div class="actions"><a href="../tour.html?tour=${encodeURIComponent(live.tourtitle)}">ツアー比較で見る</a></div>` : ''}
         </div>
         ${section('本編', live.setlist, '', 'setlist')}${section('アンコール', live.encore, 'EC', 'encore')}${section('ダブルアンコール', live.Wencore, 'WEC', 'Wencore')}
       </article>

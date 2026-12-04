@@ -145,6 +145,7 @@ class PageTests(unittest.TestCase):
         r = self.probe("tour")
         self.assertEqual(r["selected"], r["tour"])
         self.assertGreater(r["rows"], 0)
+        self.assertEqual(r["otherLinks"], 0)
 
     def test_event_filters(self):
         r = self.probe("event")

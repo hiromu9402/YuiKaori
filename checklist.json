@@ -1,6 +1,19 @@
 {
     "小倉唯": [
         {
+            "heading": "YUI OGURA SYMPHONIC CONCERT 2026 Once Upon a Melody ～12時までの魔法～",
+            "lives": [
+                {
+                    "id": "2026112901",
+                    "label": "1部"
+                },
+                {
+                    "id": "2026112902",
+                    "label": "2部"
+                }
+            ]
+        },
+        {
             "heading": "Yui's＊Company. LIVE TOUR 2026 SUMMER ～泡沫のマーメイド♡～",
             "lives": [
                 {
@@ -620,6 +633,10 @@
                     "label": "声グラFES"
                 },
                 {
+                    "id": "2024082101",
+                    "label": "オダイバ!!超次元音楽祭 真夏の冒険王LIVE 2024"
+                },
+                {
                     "id": "2021030701",
                     "label": "ゆいこむ ONLINE PROGRAM"
                 },
@@ -954,6 +971,10 @@
         {
             "heading": "その他",
             "lives": [
+                {
+                    "id": "2026112801",
+                    "label": "LISANI！TAIPEI 2026"
+                },
                 {
                     "id": "2026041901",
                     "label": "Sho Watanabe 20th Anniversary Fes.2026"

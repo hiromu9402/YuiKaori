@@ -133,7 +133,7 @@ const checks = {
     return { tour, selected: select.value, concerts: members.length, rows, otherLinks };
   },
 
-  // イベント検索：年と大分類で絞り込むと、表の行がすべて条件に合い、件数の表示とも合う
+  // イベント一覧：年と大分類で絞り込むと、表の行がすべて条件に合い、件数の表示とも合う
   async event() {
     const w = await openPage('event.html');
     const doc = w.document;
@@ -163,7 +163,21 @@ const checks = {
     doc.getElementById('clearFilters').click();
     await sleep(300);
     const cleared = { count: count(), rows: dataRows().length, active: doc.querySelectorAll('.dd.active').length };
-    return { before, after, cleared };
+    // セットリストのあるイベントだけ：どの行にもセットリストのリンクがあり、件数が event.json の id のある件数と合う
+    const events = await json('event.json');
+    const only = doc.getElementById('setlistOnly');
+    only.checked = true; only.dispatchEvent(new Event('change'));
+    await sleep(300);
+    const linkRows = [...doc.querySelectorAll('#eventTable tr')].slice(1);
+    const setlistOnly = {
+      count: count(), rows: linkRows.length,
+      allLinked: linkRows.every(tr => tr.querySelector('a.setlist-link')),
+      expected: events.filter(e => e.id && ['小倉唯', 'ゆいかおり', '石原夏織'].some(a => [].concat(e.Artist).includes(a))).length,
+    };
+    doc.getElementById('clearFilters').click();
+    await sleep(300);
+    const cleared2 = { count: count(), checked: only.checked };
+    return { before, after, cleared, setlistOnly, cleared2 };
   },
 
   // セットリスト：「初披露」「○回目」のラベルが、それまでの公演で歌った回数と合う。見つからない公演の表示

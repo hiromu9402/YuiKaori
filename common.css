@@ -185,6 +185,13 @@ select {
     display: flex; align-items: center; gap: 6px; max-width: 16em; margin: 0;
     font-size: 13px; padding: 5px 10px;
 }
+/* イベント一覧：セットリストのあるイベントだけを出す */
+.only-setlist {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 5px 10px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--panel);
+}
+.only-setlist input { margin: 0; }
+.only-setlist:has(input:checked) { border-color: var(--yui); background: #fdf0f6; color: var(--yui); }
 .dd > button .sel { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dd > button::after { content: ""; border: 4px solid transparent; border-top-color: var(--muted); margin-top: 4px; }
 .dd.active > button { border-color: var(--yui); background: #fdf0f6; }

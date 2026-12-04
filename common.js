@@ -165,8 +165,12 @@ function liveSongs(live) {
   return { full, partial };
 }
 
+// オンラインの公演（会場が「オンライン開催」）。そこで聴いた曲は、いつも未回収として数える
+const isOnline = live => live.venue === 'オンライン開催';
+
 // 回収済みとして数える曲（切り替えに合わせて、ショート・メドレーを含めるかが変わる）
 function countedSongs(live) {
+  if (isOnline(live)) return [];
   const { full, partial } = liveSongs(live);
   return countPartial ? full.concat(partial) : full;
 }
@@ -264,8 +268,12 @@ function checkMissingSongs() {
   }
   const checkedLiveData = setlistData.filter(event => checkedIds.includes(event.id));
   const counted = new Set(checkedLiveData.flatMap(countedSongs));
-  // ショート・メドレーだけで聴いた曲（未回収として数えるときに、印を付ける）
-  const partialOnly = new Set(checkedLiveData.flatMap(live => liveSongs(live).partial));
+  // ショート・メドレーだけ、オンラインだけで聴いた曲（未回収として数えるときに、印を付ける）
+  const partialOnly = new Set(checkedLiveData.filter(live => !isOnline(live)).flatMap(live => liveSongs(live).partial));
+  const onlineOnly = new Set(checkedLiveData.filter(isOnline).flatMap(live => {
+    const { full, partial } = liveSongs(live);
+    return full.concat(partial);
+  }));
   const missingSongs = songData.map(song => song.title).filter(title => !counted.has(title));
   searchResults.innerHTML = '';
   const count = document.createElement('p');
@@ -277,12 +285,13 @@ function checkMissingSongs() {
     link.href = `sub/search.html?name=${encodeURIComponent(title)}`;
     link.textContent = title;
     item.appendChild(link);
-    if (partialOnly.has(title)) {
+    [[partialOnly, 'ショート・メドレーのみ'], [onlineOnly, 'オンラインのみ']].forEach(([set, text]) => {
+      if (!set.has(title)) return;
       const tag = document.createElement('span');
       tag.className = 'partial-tag';
-      tag.textContent = 'ショート・メドレーのみ';
+      tag.textContent = text;
       item.appendChild(tag);
-    }
+    });
     list.appendChild(item);
   });
   searchResults.append(count, list);
@@ -392,7 +401,9 @@ function renderRecord() {
   [...lives].reverse().forEach(live => {
     const fresh = firstNew.get(live.id);
     const songs = el('div', { className: 'rec-new' });
-    if (fresh.length) {
+    if (isOnline(live)) {
+      songs.append('オンラインの公演なので、聴いた曲には数えません');
+    } else if (fresh.length) {
       songs.append(el('b', {}, `初めて聴いた曲 ${fresh.length}曲：`));
       fresh.forEach((title, i) => { if (i) songs.append('、'); songs.append(songLink(title)); });
     } else {
@@ -400,7 +411,8 @@ function renderRecord() {
     }
     list.append(el('li', {},
       el('div', { className: 'rec-live' }, el('span', { className: 'date' }, shortDate(live.date)),
-        el('a', { href: `sub/setlist.html?id=${live.id}` }, live.LIVEtitle)),
+        el('a', { href: `sub/setlist.html?id=${live.id}` }, live.LIVEtitle),
+        isOnline(live) ? el('span', { className: 'rec-online' }, 'オンライン') : null),
       el('div', { className: 'venue' }, live.venue || ''), songs));
   });
   box.append(el('div', { className: 'rec-card' }, el('h2', {}, `行った公演と、初めて聴いた曲（${lives.length}公演）`), list));

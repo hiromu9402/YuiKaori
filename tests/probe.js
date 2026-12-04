@@ -289,8 +289,23 @@ const checks = {
     toggle.click();
     const missingAll = items().map(li => li.querySelector('a').textContent);
     toggle.click();
+    // オンラインの公演だけを選ぶと、そこで歌った曲もすべて未回収で「オンラインのみ」の印が付く
+    const online = lives.find(l => ids.includes(l.id) && l.venue === 'オンライン開催');
+    let onlineResult = null;
+    if (online) {
+      const o = await openPage('my.html?lives=' + online.id);
+      const items2 = () => [...o.document.querySelectorAll('#searchResults li')];
+      await waitFor(() => items2().length);
+      const sung = new Set(songsOf(online).map(base));
+      onlineResult = {
+        missing: items2().length, expected: yui.size,
+        tagged: items2().filter(li => [...li.querySelectorAll('.partial-tag')].some(t => t.textContent === 'オンラインのみ'))
+          .map(li => li.querySelector('a').textContent).sort(),
+        expectedTagged: [...yui].filter(t => sung.has(t)).sort(),
+      };
+    }
     return {
-      live: live.id, toggleDefault, hiddenShown: missingAll.concat(missing).filter(t => hidden.includes(t)),
+      live: live.id, toggleDefault, online: onlineResult, hiddenShown: missingAll.concat(missing).filter(t => hidden.includes(t)),
       missing: missing.length, expectedMissing: [...yui].filter(t => !full.has(t)).length,
       tagged: tagged.sort(), expectedTagged: [...yui].filter(t => !full.has(t) && all.has(t)).sort(),
       missingAll: missingAll.length, expectedMissingAll: [...yui].filter(t => !all.has(t)).length,
@@ -307,8 +322,10 @@ const checks = {
     const base = baseOf(songs);
     // 最初はショート・メドレーを数えない
     try { localStorage.removeItem('yk-count-partial'); } catch (e) {}
-    const heard = new Set(ids.flatMap(id => fullSongsOf(lives.find(l => l.id === id))).map(base).filter(t => catalog.has(t)));
-    const heardAll = new Set(ids.flatMap(id => songsOf(lives.find(l => l.id === id))).map(base).filter(t => catalog.has(t)));
+    // オンラインの公演で歌った曲は数えない
+    const inPerson = ids.map(id => lives.find(l => l.id === id)).filter(l => l.venue !== 'オンライン開催');
+    const heard = new Set(inPerson.flatMap(fullSongsOf).map(base).filter(t => catalog.has(t)));
+    const heardAll = new Set(inPerson.flatMap(songsOf).map(base).filter(t => catalog.has(t)));
     const w = await openPage('record.html?lives=' + [...ids, '9999999999'].join(','));
     const doc = w.document;
     await waitFor(() => doc.querySelector('#record .kpis'));

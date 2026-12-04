@@ -331,6 +331,7 @@ button:hover { border-color: var(--yui); }
 .rec-lives li { padding: 8px 0; border-top: 1px solid var(--line); }
 .rec-live { display: flex; gap: 10px; }
 .rec-live .date { flex: none; width: 76px; color: var(--muted); }
+.rec-online { flex: none; align-self: flex-start; font-size: 11px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 .rec-lives .venue, .rec-lives .rec-new { margin-left: 86px; }
 .rec-lives .venue { color: var(--muted); font-size: 12px; }
 .rec-new { margin-top: 3px; color: var(--muted); }

@@ -1,5 +1,70 @@
 [
     {
+        "LIVEtitle": "YUI OGURA SYMPHONIC CONCERT 2026 Once Upon a Melody ～12時までの魔法～ 1部",
+        "tourtitle": "YUI OGURA SYMPHONIC CONCERT 2026 Once Upon a Melody ～12時までの魔法～",
+        "artist": "小倉唯",
+        "date": "2026年11月29日",
+        "venue": "森のホール21(松戸市文化会館)",
+        "id": "2026112901",
+        "setlist": [
+            "winter tale",
+            "秘密♡Melody",
+            "君色のキセキ",
+            "Tinkling Smile",
+            "Very Merry Happy Christmas",
+            "白く咲く花",
+            "慈しみカンパニュラ",
+            "Destiny",
+            "恋の秒針",
+            "Future Strike",
+            "Sing-a-ling-a-Harmony"
+        ],
+        "encore": [
+            "泡沫マーメイド",
+            "Baby Sweet Berry Love"
+        ]
+    },
+    {
+        "LIVEtitle": "YUI OGURA SYMPHONIC CONCERT 2026 Once Upon a Melody ～12時までの魔法～ 2部",
+        "tourtitle": "YUI OGURA SYMPHONIC CONCERT 2026 Once Upon a Melody ～12時までの魔法～",
+        "artist": "小倉唯",
+        "date": "2026年11月29日",
+        "venue": "森のホール21(松戸市文化会館)",
+        "id": "2026112902",
+        "setlist": [
+            "winter tale",
+            "秘密♡Melody",
+            "Wind of Bloom",
+            "Tinkling Smile",
+            "Very Merry Happy Christmas",
+            "白く咲く花",
+            "慈しみカンパニュラ",
+            "Destiny",
+            "恋の秒針",
+            "Future Strike",
+            "Sing-a-ling-a-Harmony"
+        ],
+        "encore": [
+            "泡沫マーメイド",
+            "Raise"
+        ]
+    },
+    {
+        "LIVEtitle": "LISANI！TAIPEI 2026 SATURDAY STAGE",
+        "tourtitle": "",
+        "artist": "石原夏織",
+        "date": "2026年11月28日",
+        "venue": "Legacy MaX",
+        "id": "2026112801",
+        "setlist": [
+            "We Can Do!!",
+            "Face to Face",
+            "夢想的クロニクル",
+            "Paraglider",
+            "Plastic Smile"
+        ]
+    },
+    {
         "LIVEtitle": "東武鉄道 presents ANIMAX MUSIX 2026 supported by Lemino",
         "tourtitle": "",
         "artist": "小倉唯",

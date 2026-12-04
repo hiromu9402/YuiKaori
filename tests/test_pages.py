@@ -157,6 +157,13 @@ class PageTests(unittest.TestCase):
         self.assertTrue(after["allMatch"])
         self.assertCountEqual(after["labels"], [after["year"], after["class1"]])
         self.assertEqual(cleared, {"count": before["count"], "rows": before["rows"], "active": 0})
+        # セットリストのあるイベントだけ
+        s = r["setlistOnly"]
+        self.assertGreater(s["rows"], 0)
+        self.assertEqual(s["count"], s["rows"])
+        self.assertTrue(s["allLinked"])
+        self.assertEqual(s["count"], s["expected"])
+        self.assertEqual(r["cleared2"], {"count": before["count"], "checked": False})
 
     def test_setlist_labels(self):
         r = self.probe("setlist")

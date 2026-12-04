@@ -32,7 +32,7 @@
 </head>
 
 <body>
-<nav class="gnav"><a class="brand" href="index.html">ゆいかおり DB</a><a href="songs.html">楽曲一覧</a><a href="writers.html">作家</a><a href="tour.html">ツアー比較</a><a href="event.html" class="on">イベント検索</a><a href="calendar.html">カレンダー</a><span class="group"><a href="my.html">唯ソロ</a><a href="my_c.html">夏織ソロ</a><a href="my_f.html">ゆいかおり</a></span><a href="record.html">自分の記録</a></nav>
+<nav class="gnav"><a class="brand" href="index.html">ゆいかおり DB</a><a href="songs.html">楽曲一覧</a><a href="writers.html">作家</a><a href="tour.html">ツアー比較</a><a href="event.html" class="on">イベント一覧</a><a href="calendar.html">カレンダー</a><span class="group"><a href="my.html">唯ソロ</a><a href="my_c.html">夏織ソロ</a><a href="my_f.html">ゆいかおり</a></span><a href="record.html">自分の記録</a></nav>
     <h2>ゆいかおりイベントデータベース</h2>
     <div class="artist-tabs">
         <label class="yui"><input type="checkbox" name="artistFilter" value="yuiSolo" checked>唯ソロ</label>
@@ -42,6 +42,7 @@
     </div>
     <div class="filterbar">
         <div id="checkboxContainer" class="filterbar"></div>
+        <label class="only-setlist"><input type="checkbox" id="setlistOnly">セットリストのあるイベントだけ</label>
         <button type="button" id="clearFilters" class="clear-all">条件をすべて外す</button>
         <button id="toggleOrder" class="order">日時の昇順と降順を入れ替える</button>
     </div>
@@ -173,7 +174,9 @@ function filterByArtist() {
                         (selectedYoubis.length === 0 || selectedYoubis.includes(event.Weekday)) &&
                         (selectedPrefectures.length === 0 || selectedPrefectures.includes(event.prefecture)) &&
                         (selectedClass1.length === 0 || selectedClass1.includes(event.class1)) &&
-                        (selectedClass2.length === 0 || selectedClass2.includes(event.class2))
+                        (selectedClass2.length === 0 || selectedClass2.includes(event.class2)) &&
+                        // セットリスト（公演）が登録されているイベントだけ
+                        (!document.getElementById('setlistOnly').checked || event.id)
                     );
 
                     populateTable(filteredData);
@@ -183,6 +186,8 @@ function filterByArtist() {
 
                 // 最初にフィルタリングされたデータを表示（デフォルトは唯ソロ）
                 filterData();
+
+                document.getElementById('setlistOnly').addEventListener('change', filterData);
 
                 // ラジオボタンのイベントリスナー
                 document.querySelectorAll('input[name="artistFilter"]').forEach(radio => {
@@ -314,6 +319,7 @@ makeDropdown('都道府県', checkboxesDataByRegion, 'prefecture');
 
 document.getElementById('clearFilters').addEventListener('click', () => {
     document.querySelectorAll('#checkboxContainer input:checked').forEach(cb => { cb.checked = false; });
+    document.getElementById('setlistOnly').checked = false;
     filterData();
 });
 

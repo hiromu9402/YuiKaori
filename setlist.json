@@ -1845,8 +1845,12 @@
         "id": "2025082901",
         "setlist": [
             "So☆Lucky",
-            "Baby Sweet Berry Love",
-            "ハイタッチ☆メモリー"
+            {
+                "medley": [
+                    "Baby Sweet Berry Love",
+                    "ハイタッチ☆メモリー"
+                ]
+            }
         ]
     },
     {
@@ -1861,8 +1865,12 @@
             "すうぃ～と♡ぱーてぃー",
             "Magic♡Happy",
             "瞳の国のアリス -Dance Music Edition-",
-            "Catch You Catch Me",
-            "おジャ魔女カーニバル!!",
+            {
+                "medley": [
+                    "Catch You Catch Me",
+                    "おジャ魔女カーニバル!!"
+                ]
+            },
             "So☆Lucky"
         ]
     },
@@ -1878,8 +1886,12 @@
             "すうぃ～と♡ぱーてぃー",
             "Magic♡Happy",
             "瞳の国のアリス -Dance Music Edition-",
-            "オトメロディー",
-            "DANZEN! ふたりはプリキュア",
+            {
+                "medley": [
+                    "オトメロディー",
+                    "DANZEN! ふたりはプリキュア"
+                ]
+            },
             "So☆Lucky"
         ]
     },
@@ -1895,8 +1907,12 @@
             "すうぃ～と♡ぱーてぃー",
             "Magic♡Happy",
             "瞳の国のアリス -Dance Music Edition-",
-            "オトメロディー",
-            "DANZEN! ふたりはプリキュア",
+            {
+                "medley": [
+                    "オトメロディー",
+                    "DANZEN! ふたりはプリキュア"
+                ]
+            },
             "So☆Lucky"
         ]
     },
@@ -1912,8 +1928,12 @@
             "すうぃ～と♡ぱーてぃー",
             "Magic♡Happy",
             "瞳の国のアリス -Dance Music Edition-",
-            "Catch You Catch Me",
-            "おジャ魔女カーニバル!!",
+            {
+                "medley": [
+                    "Catch You Catch Me",
+                    "おジャ魔女カーニバル!!"
+                ]
+            },
             "So☆Lucky"
         ]
     },
@@ -1925,7 +1945,7 @@
         "venue": "YES24 WANDERLOCH HALL",
         "id": "2025051702",
         "setlist": [
-            "Raise",
+            "Raise ～Bloomy ver.～",
             "君色のキセキ",
             "So☆Lucky",
             "ハイタッチ☆メモリー",
@@ -1940,7 +1960,7 @@
         "venue": "YES24 WANDERLOCH HALL",
         "id": "2025051701",
         "setlist": [
-            "Raise",
+            "Raise ～Bloomy ver.～",
             "花占いするの♡",
             "So☆Lucky",
             "ハイタッチ☆メモリー",
@@ -2803,6 +2823,13 @@
         "encore": [
             "Tinkling Smile",
             "秘密♡Melody"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 13,
+                "note": "アイ Solo Ver."
+            }
         ]
     },
     {
@@ -2833,6 +2860,13 @@
         "encore": [
             "Charming Do!",
             "秘密♡Melody"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 13,
+                "note": "アイ Solo Ver."
+            }
         ]
     },
     {
@@ -3868,6 +3902,17 @@
         ]
     },
     {
+        "LIVEtitle": "「魔法少女リリカルなのは」15周年記念イベント『リリカル☆ライブ』DAY2",
+        "tourtitle": "",
+        "artist": "小倉唯",
+        "date": "2020年1月19日",
+        "venue": "国立代々木競技場第一体育館",
+        "id": "2020011901",
+        "setlist": [
+            "Future Strike"
+        ]
+    },
+    {
         "LIVEtitle": "石原夏織 1st LIVE TOUR「Face to FACE」 愛知公演",
         "tourtitle": "石原夏織 1st LIVE TOUR「Face to FACE」",
         "artist": "石原夏織",
@@ -3901,6 +3946,17 @@
                 "no": 8,
                 "note": "winter alone ver."
             }
+        ]
+    },
+    {
+        "LIVEtitle": "「魔法少女リリカルなのは」15周年記念イベント『リリカル☆ライブ』DAY1",
+        "tourtitle": "",
+        "artist": "小倉唯",
+        "date": "2020年1月18日",
+        "venue": "国立代々木競技場第一体育館",
+        "id": "2020011802",
+        "setlist": [
+            "Future Strike"
         ]
     },
     {
@@ -5132,6 +5188,13 @@
         "encore": [
             "Baby Sweet Berry Love",
             "FUN FUN MERRY JAM"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 12,
+                "note": "サマータイムver."
+            }
         ]
     },
     {
@@ -5204,6 +5267,13 @@
         "encore": [
             "Baby Sweet Berry Love",
             "FUN FUN MERRY JAM"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 12,
+                "note": "サマータイムver."
+            }
         ]
     },
     {
@@ -5234,6 +5304,13 @@
         "encore": [
             "Baby Sweet Berry Love",
             "FUN FUN MERRY JAM"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 12,
+                "note": "サマータイムver."
+            }
         ]
     },
     {
@@ -5264,6 +5341,13 @@
         "encore": [
             "Baby Sweet Berry Love",
             "FUN FUN MERRY JAM"
+        ],
+        "marks": [
+            {
+                "part": "setlist",
+                "no": 12,
+                "note": "サマータイムver."
+            }
         ]
     },
     {
@@ -5842,8 +5926,12 @@
                     "Raise"
                 ]
             },
-            "ウェィカッ!!",
-            "Shiny Blue"
+            {
+                "medley": [
+                    "ウェィカッ!!",
+                    "Shiny Blue"
+                ]
+            }
         ]
     },
     {
